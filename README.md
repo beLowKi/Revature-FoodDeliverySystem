@@ -50,11 +50,11 @@ The back-end was developed using Java Spring Boot connected to a MySQL database.
 | GET    | /api/auth/me    | Restore the logged-in user (AuthContext)   | USER   |
 #### /api/restaurants
 
-| Method | Endpoint                    | Front-end Usage                                              | Access |
-| ------ | --------------------------- | ------------------------------------------------------------ | ------ |
-| GET    | /api/restaurants            | Restaurants page--search (q) and filter (cuisine, minRating) | PUBLIC |
-| GET    | /api/restaurants/{id}       | Restaurant Menu page--restaurant info                        | PUBLIC |
-| GET    | /api/restaurants{id}/dishes | Restaurant Menu page--list of dishes                         | PUBLIC |
+| Method | Endpoint                     | Front-end Usage                                              | Access |
+| ------ | ---------------------------- | ------------------------------------------------------------ | ------ |
+| GET    | /api/restaurants             | Restaurants page--search (q) and filter (cuisine, minRating) | PUBLIC |
+| GET    | /api/restaurants/{id}        | Restaurant Menu page--restaurant info                        | PUBLIC |
+| GET    | /api/restaurants/{id}/dishes | Restaurant Menu page--list of dishes                         | PUBLIC |
 
 #### /api/dishes
 
