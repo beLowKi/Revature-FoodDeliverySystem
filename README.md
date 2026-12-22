@@ -1,59 +1,86 @@
 # FoodDeliverySystem
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+This project was developed as part of a Full-stack Java Developer training program under Revature. In groups of 3-4, we developed the front- and back-end of a mock food delivery service in which users can browse, search, and filter restaurants and dishes, view details, add dishes to a cart, and check out after logging in. Use of an AI assistant was mandatory, and we kept track of all code-generating prompts and their relevant context inside an AI_USAGE.md file.
 
-## Development server
+## Section A: Angular SPA Front-end
 
-To start a local development server, run:
+We began with the front-end--creating an Angular SPA that would consume an API we'd later create.
 
-```bash
-ng serve
-```
+### Technologies Used
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular
+- TypeScript
+- Fetch API
+- json-server (mock REST API)
+- Git & GitHub
+- AI coding assistant (GitHub Copilot, ChatGPT, Claude, etc.)
 
-## Code scaffolding
+### Required Pages
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Home: welcome page with links to restaurants
+- Restaurants: list with search and filter (cuisine, rating)
+- Restaurant Menu: dishes of one restaurant, filter by category, price, or vegetarian/non-vegetarian
+- Dish Details: details of one dish with an "Add to Cart" button
+- Login: simple login form
+- Cart & Checkout: view and submit cart items
+- Not Found: shown for unknown URLs
 
-```bash
-ng generate component component-name
-```
+## Section B(ack-end): Spring Boot REST API
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The back-end was developed using Java Spring Boot connected to a MySQL database. It serves and processes user (including authentication), restaurant, dish, and order data.
 
-```bash
-ng generate --help
-```
+### Technologies Used
 
-## Building
+- Java 17+
+- Spring Boot 3.x
+- Sprint Web
+- Spring Data JPA
+- Spring Security \w JWT
+- H2 (test database)
+- MySQL (production database)
+- JUnit 5 & MockMvc
 
-To build the project run:
+### REST API Endpoints
 
-```bash
-ng build
-```
+#### /api/auth
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Method | Endpoint        | Front-end Usage                            | Access |
+| ------ | --------------- | ------------------------------------------ | ------ |
+| POST   | /api/auth/login | Login form--returns a JWT and user details | PUBLIC |
+| GET    | /api/auth/me    | Restore the logged-in user (AuthContext)   | USER   |
+#### /api/restaurants
 
-## Running unit tests
+| Method | Endpoint                    | Front-end Usage                                              | Access |
+| ------ | --------------------------- | ------------------------------------------------------------ | ------ |
+| GET    | /api/restaurants            | Restaurants page--search (q) and filter (cuisine, minRating) | PUBLIC |
+| GET    | /api/restaurants/{id}       | Restaurant Menu page--restaurant info                        | PUBLIC |
+| GET    | /api/restaurants{id}/dishes | Restaurant Menu page--list of dishes                         | PUBLIC |
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+#### /api/dishes
 
-```bash
-ng test
-```
+| Method | Endpoint         | Front-end Usage                                                   | Access |
+| ------ | ---------------- | ----------------------------------------------------------------- | ------ |
+| GET    | /api/dishes      | Dish search and filter (category, minPrice, maxPrice, vegetarian) | PUBLIC |
+| GET    | /api/dishes/{id} | Dish Details page                                                 | PUBLIC |
 
-## Running end-to-end tests
+#### /api/cart
 
-For end-to-end (e2e) testing, run:
+| Method | Endpoint             | Front-end Usage                       | Access |
+| ------ | -------------------- | ------------------------------------- | ------ |
+| GET    | /api/cart            | Cart page--items and total            | USER   |
+| POST   | /api/cart/items      | Add to Cart button (dishId, quantity) | USER   |
+| PUT    | /api/cart/items/{id} | Change quantity in cart               | USER   |
+| DELETE | /api/cart/items/{id} | Remove item from cart                 | USER   |
 
-```bash
-ng e2e
-```
+#### /api/orders
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+| Method | Endpoint    | Front-end Usage                      | Access |
+| ------ | ----------- | ------------------------------------ | ------ |
+| POST   | /api/orders | Checkout form--place order from cart | USER   |
 
-## Additional Resources
+### Security
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Endpoints with "USER" access require a valid JWT (JSON web token) to authenticate the request--the front-end sends the token in the "Authorization: Bearer \<token>" header
+- Passwords are stored as BCrypt hashes
+- Returns 401 on missing or invalid token
+- Allows CORS (cross-origin resource sharing) with the front-end
