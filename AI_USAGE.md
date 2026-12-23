@@ -43,4 +43,35 @@ Add comments above every class, type, and property briefly describing them and t
 
 If there's a commented line between 2 properties, make sure there's a newline before it for increased readability
 
+### Login Page
+
+#### Prompts Used
+
+You are working on the frontend of a food delivery system. Its specifications are listed in the README file. Implement the login/signup page as described in said document. It must meet these requirements:
+
+1) Accept username and password text as input
+    i) Empty strings are invalid
+2) There should be a "Create Account" button that switches to a signup page; i.e., changing the title and functionality of the page while keeping the same layout.
+3) On submitting the form, ApiService must call a new method named "login" which makes a valid request to "/auth/login" and returns the JWT response. This token must be added to the "Authorization: Bearer <token>" header and persist in the browser.
+
+The actual endpoint does not exist yet, and json-server won't work with it. For now, just implement it assuming the endpoint detailed in the README will be implemented later.
+
+Do not edit any other files. If you identify any issues or potential improvements, describe them and ask for permission before continuing.
+
+--- 
+
+Add documenting comments briefly explaining methods, properties that aren't self-explanatory, and other core processes. Make sure if there's a comment between 2 names--e.g., 2 properties--you put a newline before it.
+
+---
+
+This page needs to redirect to the home page (route "/") after successfully logging in. Additionally, each page needs to be able to check whether the user is logged in based on the JWT in the Authorization header. Create a separate AuthService which handles the setting, reading, and clearing of this header. Keep in mind that validating the token is the responsibility of the backend.
+
+---
+
+Implement the use of endpoint "/api/auth/me" to persist non-sensitive user information in local storage when the app first loads. If this call fails, then the auth token should be cleared and it should redirect to login page. There are no plans for JWT to expire, so this check only needs to occur once. However, the user's session should only persist after leaving the app if a "Remember Me" flag is checked on login.
+
+---
+
+The form hangs indefinitely because the endpoint doesn't exist yet, add a reasonable timeout to gracefully interupt login/signup and show a relevant error message.
+
 ## Back-end
