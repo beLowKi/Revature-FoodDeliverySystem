@@ -27,7 +27,6 @@ describe('ApiService', () => {
     afterEach(() => {
         httpTesting.verify();
         TestBed.inject(AuthService).clearSession();
-    });
 
     it('should be created', () => {
         expect(service).toBeTruthy();
@@ -71,5 +70,17 @@ describe('ApiService', () => {
         const request = httpTesting.expectOne(`${API_URL}/users`);
         expect(request.request.headers.get('Authorization')).toBe('Bearer jwt-token');
         request.flush([]);
+    it('should request restaurants from the API', () => {
+        service.getRestaurants().subscribe((restaurants) => {
+            expect(restaurants).toEqual([]);
+        });
+
+        const request = httpTesting.expectOne(`${API_URL}/restaurants`);
+        expect(request.request.method).toBe('GET');
+        request.flush([]);
+    });
+
+    afterEach(() => {
+        httpTesting.verify();
     });
 });

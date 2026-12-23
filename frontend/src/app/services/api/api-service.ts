@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { UserData } from '../../models/user.model';
+import { RestaurantData } from '../../models/restaurant.model';
 import { AuthService, AuthUser } from '../auth/auth-service';
 import { API_URL } from './api-config';
 
@@ -50,6 +51,11 @@ export class ApiService {
      */
     getUsers(): Observable<UserData[]> {
         return this.http.get<UserData[]>(`${API_URL}/users`);
+    }
+
+    /** Returns restaurant records from the mock API. */
+    getRestaurants(): Observable<RestaurantData[]> {
+        return this.http.get<RestaurantData[]>(`${API_URL}/restaurants`);
     }
     
 }

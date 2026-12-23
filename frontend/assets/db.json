@@ -31,7 +31,7 @@
       "deliveryTimeMinutes": 25,
       "deliveryFee": 2.5,
       "address": "100 Market Street, Austin, TX",
-      "imageUrl": "/assets/restaurants/green-garden.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85",
       "active": true
     },
     {
@@ -43,7 +43,7 @@
       "deliveryTimeMinutes": 35,
       "deliveryFee": 3,
       "address": "210 Congress Avenue, Austin, TX",
-      "imageUrl": "/assets/restaurants/little-napoli.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85",
       "active": true
     },
     {
@@ -55,7 +55,7 @@
       "deliveryTimeMinutes": 30,
       "deliveryFee": 2,
       "address": "88 Red River Street, Austin, TX",
-      "imageUrl": "/assets/restaurants/spice-route.jpg",
+      "imageUrl": "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1200&q=85",
       "active": true
     }
   ],

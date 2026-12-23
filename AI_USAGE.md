@@ -16,6 +16,12 @@ I need to create a JSON file to use with json-server. This will support the deve
 
 3) Output the JSON that could go into a db.json file
 
+### Home and Restaurant Navigation
+
+#### Prompt Used
+
+Build the food delivery frontend welcome page and restaurant browsing flow. Use the existing Angular standalone-component and lazy-route patterns. Make `/` the welcome page and provide clear navigation to `/restaurants`. Load active restaurant records from the existing JSON Server `restaurants` endpoint through the shared API service; use the restaurant model and existing `assets/db.json` data shape. Include loading, empty, and API-error states, plus client-side text and cuisine filtering. Keep the layout responsive and accessible, and do not modify authentication or unrelated backend behavior. Add or update focused tests for the API request and verify the Angular build.
+
 ### Data Models
 
 #### Prompts Used

@@ -1,0 +1,60 @@
+<div class="home-page">
+  <header class="site-header">
+    <a class="wordmark" routerLink="/" aria-label="Goodplate home">goodplate<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a class="current" routerLink="/">Home</a>
+      <a routerLink="/restaurants">Restaurants</a>
+    </nav>
+    <a class="header-cta" routerLink="/restaurants">Order food <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img
+        class="hero-photo"
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2200&q=90"
+        alt="A table filled with fresh dishes ready to share"
+      />
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Your neighborhood, served</p>
+        <h1 id="hero-title">Good food.<br />Good evening.</h1>
+        <p>Find the local kitchens making tonight worth looking forward to.</p>
+        <a class="primary-link" routerLink="/restaurants">
+          Explore restaurants <span aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+      <p class="hero-caption">Made nearby. Delivered with care.</p>
+    </section>
+
+    <section class="discover" aria-labelledby="discover-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">A little inspiration</p>
+          <h2 id="discover-title">What sounds good?</h2>
+        </div>
+        <a class="text-link" routerLink="/restaurants">Browse every restaurant <span aria-hidden="true">&#8594;</span></a>
+      </div>
+
+      <div class="cuisine-grid">
+        <a class="cuisine-tile greens" routerLink="/restaurants">
+          <span>Fresh &amp; green</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="cuisine-tile italian" routerLink="/restaurants">
+          <span>Italian comfort</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="cuisine-tile spice" routerLink="/restaurants">
+          <span>Big on spice</span>
+          <span class="tile-arrow" aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" routerLink="/">goodplate<span>.</span></a>
+    <p>Local flavor, delivered.</p>
+  </footer>
+</div>

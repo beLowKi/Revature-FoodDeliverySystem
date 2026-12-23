@@ -1,0 +1,81 @@
+<div class="restaurants-page">
+  <header class="site-header">
+    <a class="wordmark" routerLink="/" aria-label="Goodplate home">goodplate<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a routerLink="/">Home</a>
+      <a class="current" routerLink="/restaurants" aria-current="page">Restaurants</a>
+    </nav>
+    <a class="header-cta" routerLink="/restaurants">Find a meal <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <main>
+    <section class="browse-intro" aria-labelledby="browse-title">
+      <p class="eyebrow">The neighborhood menu</p>
+      <h1 id="browse-title">Restaurants worth staying in for.</h1>
+      <p>Explore local kitchens, find your kind of food, and make tonight easy.</p>
+    </section>
+
+    <section class="browse-controls" aria-label="Restaurant filters">
+      <label class="search-field">
+        <span class="visually-hidden">Search restaurants</span>
+        <input type="search" placeholder="Search restaurants or cuisines" (input)="updateQuery($event)" />
+      </label>
+      @if (!loading() && !loadFailed() && cuisines().length > 1) {
+        <div class="cuisine-filters" aria-label="Filter by cuisine">
+          @for (cuisine of cuisines(); track cuisine) {
+            <button
+              type="button"
+              [class.selected]="selectedCuisine() === cuisine"
+              [attr.aria-pressed]="selectedCuisine() === cuisine"
+              (click)="selectedCuisine.set(cuisine)"
+            >
+              {{ cuisine }}
+            </button>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="restaurant-results" aria-live="polite">
+      @if (loading()) {
+        <p class="status-message">Finding neighborhood favorites...</p>
+      } @else if (loadFailed()) {
+        <div class="status-panel">
+          <h2>Restaurants couldn’t load</h2>
+          <p>Start the mock API from the frontend folder with <code>npm run jserver</code>, then try again.</p>
+          <button class="retry-button" type="button" (click)="loadRestaurants()">Try again</button>
+        </div>
+      } @else if (filteredRestaurants().length === 0) {
+        <div class="status-panel">
+          <h2>No matches just yet</h2>
+          <p>Try another restaurant name or choose a different cuisine.</p>
+        </div>
+      } @else {
+        <div class="result-count">{{ filteredRestaurants().length }} neighborhood picks</div>
+        <div class="restaurant-grid">
+          @for (restaurant of filteredRestaurants(); track restaurant.id) {
+            <article class="restaurant-item">
+              <img [src]="restaurant.imageUrl" [alt]="restaurant.name + ' dishes'" loading="lazy" />
+              <div class="restaurant-copy">
+                <div class="restaurant-heading">
+                  <div>
+                    <p class="cuisine-label">{{ restaurant.cuisine }}</p>
+                    <h2>{{ restaurant.name }}</h2>
+                  </div>
+                  <span class="rating" aria-label="Customer rating">&#9733; {{ restaurant.rating }}</span>
+                </div>
+                <p class="description">{{ restaurant.description }}</p>
+                <div class="restaurant-meta">
+                  <span>{{ restaurant.deliveryTimeMinutes }} min</span>
+                  <span>{{ restaurant.deliveryFee | currency }} delivery</span>
+                  <span class="open-label">Taking orders</span>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </main>
+
+</div>
