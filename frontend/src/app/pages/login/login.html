@@ -1,0 +1,64 @@
+<main class="auth-page">
+    <section class="auth-card" aria-labelledby="auth-title">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <p class="eyebrow">FOOD DELIVERY</p>
+        <h1 id="auth-title">{{ isSignup ? 'Create your account' : 'Welcome back' }}</h1>
+        <p class="subtitle">
+            {{ isSignup ? 'Join us for something delicious.' : 'Sign in to continue to your next great meal.' }}
+        </p>
+
+        <form (ngSubmit)="submit()" #authForm="ngForm" novalidate>
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                [(ngModel)]="username"
+                autocomplete="username"
+                placeholder="Your username"
+                required
+            />
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                [(ngModel)]="password"
+                [autocomplete]="isSignup ? 'new-password' : 'current-password'"
+                placeholder="Your password"
+                required
+            />
+
+            @if (!isSignup) {
+                <label class="remember-me" for="rememberMe">
+                    <input
+                        id="rememberMe"
+                        name="rememberMe"
+                        type="checkbox"
+                        [(ngModel)]="rememberMe"
+                    />
+                    <span>Remember Me</span>
+                </label>
+            }
+
+            @if (errorMessage) {
+                <p class="form-message error" role="alert">{{ errorMessage }}</p>
+            }
+            @if (successMessage) {
+                <p class="form-message success" role="status">{{ successMessage }}</p>
+            }
+
+            <button class="submit-button" type="submit" [disabled]="isSubmitting || !authForm.valid">
+                {{ isSubmitting ? (isSignup ? 'Creating account…' : 'Signing in…') : (isSignup ? 'Create Account' : 'Sign In') }}
+            </button>
+        </form>
+
+        <div class="mode-switch">
+            <span>{{ isSignup ? 'Already have an account?' : 'New to Food Delivery?' }}</span>
+            <button type="button" class="text-button" (click)="toggleMode()">
+                {{ isSignup ? 'Sign in' : 'Create Account' }}
+            </button>
+        </div>
+    </section>
+</main>
