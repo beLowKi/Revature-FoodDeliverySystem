@@ -1,4 +1,4 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { RestaurantData } from '../../models/restaurant.model';
@@ -7,7 +7,7 @@ import { UserData } from '../../models/user.model';
 /** Base URL of backend API */
 export const API_URL: string = 'http://localhost:3000';
 
-@Injectable({ providedIn: 'root' })
+@Service()
 export class ApiService {
     
     private http = inject(HttpClient);
