@@ -22,6 +22,12 @@ I need to create a JSON file to use with json-server. This will support the deve
 
 Build the food delivery frontend welcome page and restaurant browsing flow. Use the existing Angular standalone-component and lazy-route patterns. Make `/` the welcome page and provide clear navigation to `/restaurants`. Load active restaurant records from the existing JSON Server `restaurants` endpoint through the shared API service; use the restaurant model and existing `assets/db.json` data shape. Include loading, empty, and API-error states, plus client-side text and cuisine filtering. Keep the layout responsive and accessible, and do not modify authentication or unrelated backend behavior. Add or update focused tests for the API request and verify the Angular build.
 
+### Restaurant Browsing, Search, and Filters
+
+#### Prompt Used
+
+Implement the frontend restaurant browsing experience using the existing Angular pages, `ApiService`, `RestaurantData` model, and JSON Server data. Display active restaurants with text search across restaurant name, cuisine, and description; provide cuisine selection and a minimum-rating filter. Combine all active filters, show useful loading, error, and no-results states, and let users clear their filters. Keep the UI responsive and accessible, add focused tests for the filter behavior, and verify the build. Frontend scope only: do not implement or change backend endpoints. Keep the current JSON Server `/restaurants` request compatible with the running mock API; the separate backend requirement for `GET /api/restaurants` is out of scope.
+
 ### Data Models
 
 #### Prompts Used
