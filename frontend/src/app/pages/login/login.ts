@@ -1,4 +1,5 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { switchMap, TimeoutError, timeout } from 'rxjs';
@@ -23,25 +24,25 @@ export class LoginPage implements OnInit {
     private router = inject(Router);
 
     /** Username entered in the form. */
-    username = '';
+    username = signal('');
 
     /** Password entered in the form. */
-    password = '';
+    password = signal('');
 
     /** Keeps the session token in local storage after leaving the app. */
-    rememberMe = false;
+    rememberMe = signal(false);
 
     /** Selects account creation instead of sign-in. */
-    isSignup = false;
+    isSignup = signal(false);
 
     /** Prevents duplicate submission while a request is pending. */
-    isSubmitting = false;
+    isSubmitting = signal(false);
 
     /** Validation or request failure shown to the user. */
-    errorMessage = '';
+    errorMessage = signal('');
 
     /** Confirmation shown after a successful request. */
-    successMessage = '';
+    successMessage = signal('');
 
     /** Sends users with an existing session to the home route. */
     ngOnInit(): void {
@@ -52,49 +53,53 @@ export class LoginPage implements OnInit {
 
     /** Switches between login and signup while clearing old feedback. */
     toggleMode(): void {
-        this.isSignup = !this.isSignup;
-        this.errorMessage = '';
-        this.successMessage = '';
+        this.isSignup.update(isSignup => !isSignup);
+        this.errorMessage.set('');
+        this.successMessage.set('');
     }
 
     /** Validates the form and submits the appropriate authentication request. */
     submit(): void {
-        this.errorMessage = '';
-        this.successMessage = '';
+        this.errorMessage.set('');
+        this.successMessage.set('');
 
-        if (!this.username.trim() || !this.password.trim()) {
-            this.errorMessage = 'Enter both your username and password.';
+        if (!this.username().trim() || !this.password().trim()) {
+            this.errorMessage.set('Enter both your username and password.');
             return;
         }
 
-        this.isSubmitting = true;
-        const signingUp = this.isSignup;
+        this.isSubmitting.set(true);
+        const signingUp = this.isSignup();
         const request = signingUp
-            ? this.api.signup(this.username.trim(), this.password)
-            : this.api.login(this.username.trim(), this.password, this.rememberMe);
+            ? this.api.signup(this.username().trim(), this.password())
+            : this.api.login(this.username().trim(), this.password(), this.rememberMe());
 
         request.pipe(
             timeout({ first: AUTH_REQUEST_TIMEOUT_MS }),
             switchMap(() => this.auth.loadCurrentUser()),
         ).subscribe({
             next: () => {
-                this.successMessage = signingUp
+                this.successMessage.set(signingUp
                     ? 'Your account has been created.'
-                    : 'You are signed in.';
-                this.isSubmitting = false;
+                    : 'You are signed in.');
+                this.isSubmitting.set(false);
                 void this.router.navigateByUrl('/');
             },
             error: error => {
                 if (error instanceof TimeoutError) {
-                    this.errorMessage = signingUp
+                    this.errorMessage.set(signingUp
                         ? 'Account creation timed out. The authentication service may be unavailable; try again.'
-                        : 'Sign-in timed out. The authentication service may be unavailable; try again.';
+                        : 'Sign-in timed out. The authentication service may be unavailable; try again.');
+                } else if (error instanceof HttpErrorResponse && error.status === 404) {
+                    this.errorMessage.set(signingUp
+                        ? 'We couldn’t create your account right now. Please try again later.'
+                        : 'We couldn’t sign you in right now. Please try again later.');
                 } else {
-                    this.errorMessage = signingUp
+                    this.errorMessage.set(signingUp
                         ? 'Unable to create your account. The authentication service may be unavailable.'
-                        : 'Unable to sign in. Check your details and try again.';
+                        : 'Unable to sign in. Check your details and try again.');
                 }
-                this.isSubmitting = false;
+                this.isSubmitting.set(false);
             },
         });
     }
