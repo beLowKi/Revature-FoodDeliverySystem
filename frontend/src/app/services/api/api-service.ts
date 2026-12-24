@@ -1,8 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
+<<<<<<< Updated upstream
 import { Observable, tap } from 'rxjs';
 import { NewUserData, UserData } from '../../models/user.model';
+=======
+import { Observable, ObservedValuesFromArray, tap } from 'rxjs';
+import { UserData } from '../../models/user.model';
+>>>>>>> Stashed changes
 import { RestaurantData } from '../../models/restaurant.model';
+// Added the one line below
+import { DishData } from '../../models/dish.model';
 import { AuthService, AuthUser } from '../auth/auth-service';
 import { API_URL } from './api-config';
 
@@ -57,5 +64,15 @@ export class ApiService {
     getRestaurants(): Observable<RestaurantData[]> {
         return this.http.get<RestaurantData[]>(`${API_URL}/restaurants`);
     }
+
+    /** Returns dish data from the mock API */
+    getDishes(): Observable<DishData[]> {
+        return this.http.get<DishData[]>(`${API_URL}/dishes`);
+    }
     
+    /** Returns a single restaurant record by ID. */
+    getRestaurantById(id: number): Observable<RestaurantData> {
+        return this.http.get<RestaurantData>(`${API_URL}/restaurants/${id}`);
+    }
+
 }

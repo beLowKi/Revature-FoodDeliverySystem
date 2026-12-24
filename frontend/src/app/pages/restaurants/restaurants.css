@@ -179,7 +179,11 @@ main {
   background: #fff;
 }
 
-.restaurant-item > img {
+.restaurant-item > a {
+  display: block;
+}
+
+.restaurant-item > a > img {
   display: block;
   width: 100%;
   aspect-ratio: 1.65;
