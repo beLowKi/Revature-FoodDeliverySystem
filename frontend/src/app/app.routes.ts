@@ -20,6 +20,11 @@ export const routes: Routes = [
         title: 'Login'
     },
     {
+        path: 'register',
+        loadComponent: () => import('./pages/register/register').then(m => m.RegisterPage),
+        title: 'Register',
+    },
+    {
         path: '**',
         redirectTo: '',
     },

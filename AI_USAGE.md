@@ -86,4 +86,59 @@ Change the 404 error message to be more user-friendly. Do not use language like 
 
 Implement the "session initialization complete" signal without making any changes outside of AuthService.
 
+---
+
+The register variant of the signup form must intake all properties in the schema specified in assets/db.json except for id (which can be assumed to be a database-generated value). Do the following:
+
+1) Refactor the code to have 2 separate pages for logging in and registering
+2) Login page only needs to intake email (rename username) and password, and its ApiService call remains the same
+3) Register page must intake all properties in the schema specified in assets/db.json except for id (which can be assumed to be a database-generated value).
+    - Use 2-way data binding on a userModel: NewUserData to collect input
+    - On submit, pass the full new user data to ApiService (rename "signup" to "register" and update its arguments)
+
+Do not edit any files other than the ones inside pages/login, api.routes.ts (for configuring /register), and to create pages/register. The login and register page will have identical UI except for the inputs present.
+
+### Adding Input Validation to Login and Register Pages
+
+#### Prompt-Generating Prompt
+
+You are writing a prompt to instruct an agent to implement input validation on this project's login and register forms. This includes standard checks such as requiring a register to include non-empty (after trimming whitespace) values for all inputs, passwords must include a special character and a number, email must be the expected email format, etc. Each invalid input must result in the following:
+
+1) Form submission is prevented; i.e., an invalid login form never calls ApiService.login
+2) The fact that the input is invalid is conveyed to users visually
+    - Apply the bootstrap class "is-invalid" to form controls
+    - Use "small.text-danger" tags which state that the input is invalid
+    - Users should be able to view the requirements of the input by hovering an invalid form control; e.g., if their password is too short, then the input is invalid. Hover the password input will then show that a password must have a particular length, certain number of special characters, etc.
+
+Create a prompt that would convey all of these instructions to an AI agent without leaving room for error or misinterpretation. No files outside of src/app/pages/login and src/app/pages/register should be changed.
+
+#### Code-Generation Prompt
+
+Implement client-side input validation for the existing Angular login and registration forms.
+Scope: You may modify files only under frontend/src/app/pages/login/ and frontend/src/app/pages/register/. Do not modify services, models, shared components, global styles, configuration, or any other files. Add or update tests only within those two directories.
+Login validation:
+1. Email is invalid if it is empty after trimming whitespace or is not a valid email address.
+2. Password is invalid if it is empty after trimming whitespace.
+3. Do not apply registration password-complexity rules to login; existing accounts may use passwords that do not meet those rules.
+4. Pass the trimmed email and the original password to ApiService.login. Use trimming only to check whether the password is empty; do not change the password.
+Registration validation:
+1. All current fields are required: name, email, password, phone, address, city, and postalCode. A field is invalid if empty after trimming whitespace.
+2. Email must be a valid email address.
+3. Password must be at least 8 characters long, contain at least one digit from 0 to 9, and contain at least one visible non-alphanumeric symbol. Whitespace does not count as a symbol.
+4. Do not add format rules for phone, address, city, or postal code. Validate those fields as non-empty after trimming only.
+5. Do not silently rewrite the user’s password. Preserve existing behavior for other submitted values unless a change is required for validation.
+Required behavior:
+1. Invalid submission must never call ApiService.login or ApiService.register. Enforce this in the submit handlers; disabling the submit button alone is not sufficient. Revalidate on every submission.
+2. Apply Bootstrap’s is-invalid class to every invalid form control.
+3. For each invalid control, display an adjacent small element with the text-danger class. Its message must clearly state the specific validation failure.
+4. Users must be able to hover an invalid control and see its applicable requirements. Add a meaningful title tooltip to each control, and ensure it explains the failed requirement when the control is invalid. The tooltip must not be the only indication of an error.
+5. Show errors after a submission attempt and keep them accurate as values change. Do not show all fields as invalid on the untouched initial form.
+6. Keep existing request success and error messages, loading behavior, navigation, accessibility, and layout working. Preserve novalidate if needed so browser validation does not prevent custom messages from appearing. Associate inline messages with controls using accessibility attributes such as aria-invalid and aria-describedby.
+Verification:
+1. Add or update tests in the allowed directories to verify that invalid login and registration submissions do not call their API methods.
+2. Cover registration required-field, email, and password rules. Verify invalid controls receive is-invalid and their messages use small.text-danger.
+3. Verify valid submissions still use the existing API flows.
+4. Run relevant tests and report the results.
+5. Confirm that no files outside the two allowed page directories were changed.
+
 ## Back-end

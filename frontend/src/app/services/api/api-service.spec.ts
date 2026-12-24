@@ -1,6 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { NewUserData } from '../../models/user.model';
 import { ApiService, API_URL } from './api-service';
 import { AuthService } from '../auth/auth-service';
 import { authInterceptor } from '../auth/auth.interceptor';
@@ -36,13 +37,13 @@ describe('ApiService', () => {
     it('posts login credentials and remembers the returned token when requested', () => {
         let responseToken: string | undefined;
 
-        service.login('diner', 'secret', true).subscribe(response => {
+        service.login('diner@example.com', 'secret', true).subscribe(response => {
             responseToken = response.token;
         });
 
         const request = httpTesting.expectOne(`${API_URL}/api/auth/login`);
         expect(request.request.method).toBe('POST');
-        expect(request.request.body).toEqual({ username: 'diner', password: 'secret' });
+        expect(request.request.body).toEqual({ email: 'diner@example.com', password: 'secret' });
         request.flush({ token: 'jwt-token' });
 
         expect(responseToken).toBe('jwt-token');
@@ -50,12 +51,21 @@ describe('ApiService', () => {
         expect(localStorage.getItem('rememberMe')).toBe('true');
     });
 
-    it('posts signup credentials and keeps the returned token in memory only', () => {
-        service.signup('new-diner', 'secret').subscribe();
+    it('registers the full new-user payload and keeps the token in memory only', () => {
+        const newUser: NewUserData = {
+            name: 'New Diner',
+            email: 'new-diner@example.com',
+            password: 'secret',
+            phone: '555-0123',
+            address: '4 Food Street',
+            city: 'Austin',
+            postalCode: '78701',
+        };
+        service.register(newUser).subscribe();
 
         const request = httpTesting.expectOne(`${API_URL}/api/auth/register`);
         expect(request.request.method).toBe('POST');
-        expect(request.request.body).toEqual({ username: 'new-diner', password: 'secret' });
+        expect(request.request.body).toEqual(newUser);
         request.flush({ token: 'new-jwt-token' });
 
         expect(TestBed.inject(AuthService).token()).toBe('new-jwt-token');
