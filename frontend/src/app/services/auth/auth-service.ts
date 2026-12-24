@@ -38,6 +38,9 @@ export class AuthService {
     /** Indicates whether a JWT is currently held for this app session. */
     readonly isAuthenticated = computed(() => this.token() !== null);
 
+    /** Indicates that startup session restoration has completed. */
+    readonly sessionInitializationComplete = signal(false);
+
     /** Whether the current session is allowed to survive leaving the app. */
     private persistSession = signal(this.token() !== null);
 
@@ -106,7 +109,10 @@ export class AuthService {
 
     /** Validates a remembered token once at startup and redirects on failure. */
     async initializeSession(): Promise<void> {
+        this.sessionInitializationComplete.set(false);
+
         if (!this.token()) {
+            this.sessionInitializationComplete.set(true);
             return;
         }
 
@@ -114,6 +120,8 @@ export class AuthService {
             await firstValueFrom(this.loadCurrentUser());
         } catch {
             await this.router.navigateByUrl('/login');
+        } finally {
+            this.sessionInitializationComplete.set(true);
         }
     }
 

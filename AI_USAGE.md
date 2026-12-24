@@ -74,4 +74,8 @@ Implement the use of endpoint "/api/auth/me" to persist non-sensitive user infor
 
 The form hangs indefinitely because the endpoint doesn't exist yet, add a reasonable timeout to gracefully interupt login/signup and show a relevant error message.
 
+---
+
+Migrate UI state variables to async using signals.
+
 ## Back-end

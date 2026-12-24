@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { NEVER, of } from 'rxjs';
+import { NEVER, of, throwError } from 'rxjs';
 import { ApiService } from '../../services/api/api-service';
 import { AUTH_REQUEST_TIMEOUT_MS, AuthService } from '../../services/auth/auth-service';
 import { LoginPage } from './login';
@@ -45,13 +46,13 @@ describe('LoginPage', () => {
     });
 
     it('rejects empty username or password', () => {
-        component.username = ' ';
-        component.password = 'secret';
+        component.username.set(' ');
+        component.password.set('secret');
 
         component.submit();
 
         expect(api.login).not.toHaveBeenCalled();
-        expect(component.errorMessage).toContain('username and password');
+        expect(component.errorMessage()).toContain('username and password');
     });
 
     it('switches to signup mode without changing the layout', () => {
@@ -63,41 +64,58 @@ describe('LoginPage', () => {
     });
 
     it('submits valid login credentials through ApiService', () => {
-        component.username = ' diner ';
-        component.password = 'secret';
+        component.username.set(' diner ');
+        component.password.set('secret');
 
         component.submit();
 
         expect(api.login).toHaveBeenCalledWith('diner', 'secret', false);
         expect(auth.loadCurrentUser).toHaveBeenCalled();
-        expect(component.successMessage).toBe('You are signed in.');
+        expect(component.successMessage()).toBe('You are signed in.');
         expect(router.navigateByUrl).toHaveBeenCalledWith('/');
     });
 
     it('passes Remember Me to the login request', () => {
-        component.username = 'diner';
-        component.password = 'secret';
-        component.rememberMe = true;
+        component.username.set('diner');
+        component.password.set('secret');
+        component.rememberMe.set(true);
 
         component.submit();
 
         expect(api.login).toHaveBeenCalledWith('diner', 'secret', true);
     });
 
+    it('shows the 404 error and re-enables the form', () => {
+        api.login.mockReturnValue(throwError(() =>
+            new HttpErrorResponse({ status: 404, statusText: 'Not Found' }),
+        ));
+        component.username.set('diner');
+        component.password.set('secret');
+
+        component.submit();
+        fixture.detectChanges();
+
+        expect(component.isSubmitting()).toBe(false);
+        expect(fixture.nativeElement.querySelector('[role="alert"]').textContent)
+            .toContain('try again later');
+        expect(fixture.nativeElement.querySelector('[role="alert"]').textContent)
+            .not.toMatch(/endpoint|404/i);
+    });
+
     it('ends a hanging login request and shows a timeout message', async () => {
         vi.useFakeTimers();
         try {
             api.login.mockReturnValue(NEVER);
-            component.username = 'diner';
-            component.password = 'secret';
+            component.username.set('diner');
+            component.password.set('secret');
 
             component.submit();
-            expect(component.isSubmitting).toBe(true);
+            expect(component.isSubmitting()).toBe(true);
 
             await vi.advanceTimersByTimeAsync(AUTH_REQUEST_TIMEOUT_MS);
 
-            expect(component.isSubmitting).toBe(false);
-            expect(component.errorMessage).toContain('Sign-in timed out');
+            expect(component.isSubmitting()).toBe(false);
+            expect(component.errorMessage()).toContain('Sign-in timed out');
         } finally {
             vi.useRealTimers();
         }
@@ -108,14 +126,14 @@ describe('LoginPage', () => {
         try {
             component.toggleMode();
             api.signup.mockReturnValue(NEVER);
-            component.username = 'new-diner';
-            component.password = 'secret';
+            component.username.set('new-diner');
+            component.password.set('secret');
 
             component.submit();
             await vi.advanceTimersByTimeAsync(AUTH_REQUEST_TIMEOUT_MS);
 
-            expect(component.isSubmitting).toBe(false);
-            expect(component.errorMessage).toContain('Account creation timed out');
+            expect(component.isSubmitting()).toBe(false);
+            expect(component.errorMessage()).toContain('Account creation timed out');
         } finally {
             vi.useRealTimers();
         }
@@ -123,13 +141,13 @@ describe('LoginPage', () => {
 
     it('submits valid signup credentials through ApiService', () => {
         component.toggleMode();
-        component.username = 'new-diner';
-        component.password = 'secret';
+        component.username.set('new-diner');
+        component.password.set('secret');
 
         component.submit();
 
         expect(api.signup).toHaveBeenCalledWith('new-diner', 'secret');
-        expect(component.successMessage).toBe('Your account has been created.');
+        expect(component.successMessage()).toBe('Your account has been created.');
         expect(router.navigateByUrl).toHaveBeenCalledWith('/');
     });
 });
