@@ -5,6 +5,8 @@ import { NewUserData, UserData } from '../../models/user.model';
 import { RestaurantData } from '../../models/restaurant.model';
 import { AuthService, AuthUser } from '../auth/auth-service';
 import { API_URL } from './api-config';
+import { CartSummary } from '../../models/cart-summary.model';
+
 
 export { API_URL } from './api-config';
 
@@ -56,6 +58,10 @@ export class ApiService {
     /** Returns restaurant records from the mock API. */
     getRestaurants(): Observable<RestaurantData[]> {
         return this.http.get<RestaurantData[]>(`${API_URL}/restaurants`);
+    }
+    //Cart summary 
+    getCart() {
+        return this.http.get<CartSummary>(`${API_URL}/api/cart`);
     }
     
 }
