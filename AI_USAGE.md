@@ -78,4 +78,12 @@ The form hangs indefinitely because the endpoint doesn't exist yet, add a reason
 
 Migrate UI state variables to async using signals.
 
+---
+
+Change the 404 error message to be more user-friendly. Do not use language like "endpoint" and "404".
+
+---
+
+Implement the "session initialization complete" signal without making any changes outside of AuthService.
+
 ## Back-end
