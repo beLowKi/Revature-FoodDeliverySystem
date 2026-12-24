@@ -2,23 +2,29 @@
     <section class="auth-card" aria-labelledby="auth-title">
         <div class="brand-mark" aria-hidden="true">F</div>
         <p class="eyebrow">FOOD DELIVERY</p>
-        <h1 id="auth-title">{{ isSignup() ? 'Create your account' : 'Welcome back' }}</h1>
-        <p class="subtitle">
-            {{ isSignup() ? 'Join us for something delicious.' : 'Sign in to continue to your next great meal.' }}
-        </p>
+        <h1 id="auth-title">Welcome back</h1>
+        <p class="subtitle">Sign in to continue to your next great meal.</p>
 
-        <form (ngSubmit)="submit()" #authForm="ngForm" novalidate>
-            <label for="username">Username</label>
+        <form (ngSubmit)="submit()" novalidate #loginForm="ngForm">
+            <label for="email">Email</label>
             <input
-                id="username"
-                name="username"
-                type="text"
-                [ngModel]="username()"
-                (ngModelChange)="username.set($event)"
-                autocomplete="username"
-                placeholder="Your username"
+                id="email"
+                name="email"
+                type="email"
+                [ngModel]="email()"
+                (ngModelChange)="email.set($event)"
+                autocomplete="email"
+                placeholder="you@example.com"
                 required
+                [class.is-invalid]="emailError()"
+                [attr.title]="emailError() || 'Enter a valid email address.'"
+                [attr.aria-invalid]="emailError() ? 'true' : null"
+                [attr.aria-describedby]="emailError() ? 'email-error' : null"
+                (blur)="markTouched('email')"
             />
+            @if (emailError()) {
+                <small id="email-error" class="text-danger">{{ emailError() }}</small>
+            }
 
             <label for="password">Password</label>
             <input
@@ -27,23 +33,29 @@
                 type="password"
                 [ngModel]="password()"
                 (ngModelChange)="password.set($event)"
-                [autocomplete]="isSignup() ? 'new-password' : 'current-password'"
+                autocomplete="current-password"
                 placeholder="Your password"
                 required
+                [class.is-invalid]="passwordError()"
+                [attr.title]="passwordError() || 'Enter your password. Passwords are case-sensitive.'"
+                [attr.aria-invalid]="passwordError() ? 'true' : null"
+                [attr.aria-describedby]="passwordError() ? 'password-error' : null"
+                (blur)="markTouched('password')"
             />
-
-            @if (!isSignup()) {
-                <label class="remember-me" for="rememberMe">
-                    <input
-                        id="rememberMe"
-                        name="rememberMe"
-                        type="checkbox"
-                        [ngModel]="rememberMe()"
-                        (ngModelChange)="rememberMe.set($event)"
-                    />
-                    <span>Remember Me</span>
-                </label>
+            @if (passwordError()) {
+                <small id="password-error" class="text-danger">{{ passwordError() }}</small>
             }
+
+            <label class="remember-me" for="rememberMe">
+                <input
+                    id="rememberMe"
+                    name="rememberMe"
+                    type="checkbox"
+                    [ngModel]="rememberMe()"
+                    (ngModelChange)="rememberMe.set($event)"
+                />
+                <span>Remember Me</span>
+            </label>
 
             @if (errorMessage()) {
                 <p class="form-message error" role="alert">{{ errorMessage() }}</p>
@@ -52,16 +64,14 @@
                 <p class="form-message success" role="status">{{ successMessage() }}</p>
             }
 
-            <button class="submit-button" type="submit" [disabled]="isSubmitting() || !authForm.valid">
-                {{ isSubmitting() ? (isSignup() ? 'Creating account…' : 'Signing in…') : (isSignup() ? 'Create Account' : 'Sign In') }}
+            <button class="submit-button" type="submit" [disabled]="loginForm.invalid || isSubmitting()">
+                {{ isSubmitting() ? 'Signing in…' : 'Sign In' }}
             </button>
         </form>
 
         <div class="mode-switch">
-            <span>{{ isSignup() ? 'Already have an account?' : 'New to Food Delivery?' }}</span>
-            <button type="button" class="text-button" (click)="toggleMode()">
-                {{ isSignup() ? 'Sign in' : 'Create Account' }}
-            </button>
+            <span>New to Food Delivery?</span>
+            <a class="text-button" routerLink="/register">Create Account</a>
         </div>
     </section>
 </main>

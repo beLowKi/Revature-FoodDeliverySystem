@@ -15,7 +15,7 @@
     border: 1px solid rgb(91 67 43 / 9%);
     border-radius: 1.25rem;
     box-shadow: 0 1.5rem 4rem rgb(74 48 24 / 12%);
-    max-width: 27rem;
+    max-width: 40rem;
     padding: 2.75rem;
     width: 100%;
 }
@@ -87,6 +87,25 @@ input::placeholder {
 input:focus {
     border-color: #e85d32;
     box-shadow: 0 0 0 3px rgb(232 93 50 / 14%);
+}
+
+input.is-invalid {
+    border-color: #dc3545;
+}
+
+input.is-invalid:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 3px rgb(220 53 69 / 16%);
+}
+
+small.text-danger {
+    display: block;
+    margin: 0 0 1rem;
+    padding-bottom: 0.4rem;
+}
+
+input.is-invalid {
+    margin-bottom: 0.35rem;
 }
 
 .remember-me {

@@ -1,0 +1,159 @@
+<main class="auth-page">
+    <section class="auth-card" aria-labelledby="auth-title">
+        <div class="brand-mark" aria-hidden="true">F</div>
+        <p class="eyebrow">FOOD DELIVERY</p>
+        <h1 id="auth-title">Create your account</h1>
+        <p class="subtitle">Join us for something delicious.</p>
+
+        <form (ngSubmit)="submit()" novalidate #registerForm="ngForm">
+            <label for="name">Name</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                [(ngModel)]="userModel.name"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+                [class.is-invalid]="fieldError('name')"
+                [attr.title]="fieldError('name') || fieldRequirement('name')"
+                [attr.aria-invalid]="fieldError('name') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('name') ? 'name-error' : null"
+                (blur)="markTouched('name')"
+            />
+            @if (fieldError('name')) {
+                <small id="name-error" class="text-danger">{{ fieldError('name') }}</small>
+            }
+
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                [(ngModel)]="userModel.email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                [class.is-invalid]="fieldError('email')"
+                [attr.title]="fieldError('email') || fieldRequirement('email')"
+                [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('email') ? 'email-error' : null"
+                (blur)="markTouched('email')"
+            />
+            @if (fieldError('email')) {
+                <small id="email-error" class="text-danger">{{ fieldError('email') }}</small>
+            }
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                [(ngModel)]="userModel.password"
+                autocomplete="new-password"
+                placeholder="Create a password"
+                required
+                [class.is-invalid]="fieldError('password')"
+                [attr.title]="fieldError('password') || fieldRequirement('password')"
+                [attr.aria-invalid]="fieldError('password') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('password') ? 'password-error' : null"
+                (blur)="markTouched('password')"
+            />
+            @if (fieldError('password')) {
+                <small id="password-error" class="text-danger">{{ fieldError('password') }}</small>
+            }
+
+            <label for="phone">Phone</label>
+            <input
+                id="phone"
+                name="phone"
+                type="tel"
+                [(ngModel)]="userModel.phone"
+                autocomplete="tel"
+                placeholder="Your phone number"
+                required
+                [class.is-invalid]="fieldError('phone')"
+                [attr.title]="fieldError('phone') || fieldRequirement('phone')"
+                [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : null"
+                (blur)="markTouched('phone')"
+            />
+            @if (fieldError('phone')) {
+                <small id="phone-error" class="text-danger">{{ fieldError('phone') }}</small>
+            }
+
+            <label for="address">Street address</label>
+            <input
+                id="address"
+                name="address"
+                type="text"
+                [(ngModel)]="userModel.address"
+                autocomplete="street-address"
+                placeholder="Your street address"
+                required
+                [class.is-invalid]="fieldError('address')"
+                [attr.title]="fieldError('address') || fieldRequirement('address')"
+                [attr.aria-invalid]="fieldError('address') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('address') ? 'address-error' : null"
+                (blur)="markTouched('address')"
+            />
+            @if (fieldError('address')) {
+                <small id="address-error" class="text-danger">{{ fieldError('address') }}</small>
+            }
+
+            <label for="city">City</label>
+            <input
+                id="city"
+                name="city"
+                type="text"
+                [(ngModel)]="userModel.city"
+                autocomplete="address-level2"
+                placeholder="Your city"
+                required
+                [class.is-invalid]="fieldError('city')"
+                [attr.title]="fieldError('city') || fieldRequirement('city')"
+                [attr.aria-invalid]="fieldError('city') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('city') ? 'city-error' : null"
+                (blur)="markTouched('city')"
+            />
+            @if (fieldError('city')) {
+                <small id="city-error" class="text-danger">{{ fieldError('city') }}</small>
+            }
+
+            <label for="postalCode">Postal code</label>
+            <input
+                id="postalCode"
+                name="postalCode"
+                type="text"
+                [(ngModel)]="userModel.postalCode"
+                autocomplete="postal-code"
+                placeholder="Your postal code"
+                required
+                [class.is-invalid]="fieldError('postalCode')"
+                [attr.title]="fieldError('postalCode') || fieldRequirement('postalCode')"
+                [attr.aria-invalid]="fieldError('postalCode') ? 'true' : null"
+                [attr.aria-describedby]="fieldError('postalCode') ? 'postalCode-error' : null"
+                (blur)="markTouched('postalCode')"
+            />
+            @if (fieldError('postalCode')) {
+                <small id="postalCode-error" class="text-danger">{{ fieldError('postalCode') }}</small>
+            }
+
+            @if (errorMessage()) {
+                <p class="form-message error" role="alert">{{ errorMessage() }}</p>
+            }
+            @if (successMessage()) {
+                <p class="form-message success" role="status">{{ successMessage() }}</p>
+            }
+
+            <button class="submit-button" type="submit" [disabled]="registerForm.invalid || isSubmitting()">
+                {{ isSubmitting() ? 'Creating account…' : 'Create Account' }}
+            </button>
+        </form>
+
+        <div class="mode-switch">
+            <span>Already have an account?</span>
+            <a class="text-button" routerLink="/login">Sign in</a>
+        </div>
+    </section>
+</main>

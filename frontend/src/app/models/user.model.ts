@@ -27,7 +27,10 @@ export type UserData = {
 };
 
 /** Describes a new user before its identifier is assigned. */
-export type NewUserData = Omit<UserData, 'id'>;
+export type NewUserData = Omit<UserData, 'id' | 'passwordHash'> & {
+  /** Plain password submitted for the backend to hash during registration. */
+  password: string;
+};
 
 /** Represents a user row from the users collection. */
 export class User {
@@ -59,12 +62,9 @@ export class User {
   /** Creates a user model from a complete record. */
   constructor(data: UserData);
 
-  /** Creates a user model before an identifier is assigned. */
-  constructor(data: NewUserData);
-
-  /** Copies user columns into this model. */
-  constructor(data: UserData | NewUserData) {
-    this._id = 'id' in data ? data.id : undefined;
+  /** Copies a persisted user record into this model. */
+  constructor(data: UserData) {
+    this._id = data.id;
     this._name = data.name;
     this._email = data.email;
     this._passwordHash = data.passwordHash;
