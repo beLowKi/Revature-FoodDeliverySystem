@@ -18,19 +18,34 @@
     <section class="browse-controls" aria-label="Restaurant filters">
       <label class="search-field">
         <span class="visually-hidden">Search restaurants</span>
-        <input type="search" placeholder="Search restaurants or cuisines" (input)="updateQuery($event)" />
+        <input type="search" placeholder="Search restaurants or cuisines" [value]="query()" (input)="updateQuery($event)" />
       </label>
-      @if (!loading() && !loadFailed() && cuisines().length > 1) {
-        <div class="cuisine-filters" aria-label="Filter by cuisine">
-          @for (cuisine of cuisines(); track cuisine) {
-            <button
-              type="button"
-              [class.selected]="selectedCuisine() === cuisine"
-              [attr.aria-pressed]="selectedCuisine() === cuisine"
-              (click)="selectedCuisine.set(cuisine)"
-            >
-              {{ cuisine }}
-            </button>
+      @if (!loading() && !loadFailed()) {
+        <div class="filter-toolbar d-flex flex-wrap align-items-center gap-3">
+          @if (cuisines().length > 1) {
+            <div class="cuisine-filters" role="group" aria-label="Filter by cuisine">
+              @for (cuisine of cuisines(); track cuisine) {
+                <button
+                  type="button"
+                  [class.selected]="selectedCuisine() === cuisine"
+                  [attr.aria-pressed]="selectedCuisine() === cuisine"
+                  (click)="selectedCuisine.set(cuisine)"
+                >
+                  {{ cuisine }}
+                </button>
+              }
+            </div>
+          }
+          <label class="rating-filter d-flex align-items-center gap-2 mb-0">
+            <span>Minimum rating</span>
+            <select class="form-select form-select-sm w-auto" [value]="minimumRating()" (change)="updateMinimumRating($event)">
+              @for (threshold of ratingThresholds; track threshold.value) {
+                <option [value]="threshold.value">{{ threshold.label }}</option>
+              }
+            </select>
+          </label>
+          @if (filtersApplied()) {
+            <button class="btn btn-link btn-sm p-0" type="button" (click)="clearFilters()">Clear all</button>
           }
         </div>
       }
