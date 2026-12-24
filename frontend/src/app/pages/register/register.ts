@@ -118,7 +118,7 @@ export class RegisterPage {
         this.isSubmitting.set(true);
         const newUser: NewUserData = { ...this.userModel };
 
-        this.api.register(newUser).pipe(
+        this.auth.register(newUser).pipe(
             timeout({ first: AUTH_REQUEST_TIMEOUT_MS }),
             switchMap(() => this.auth.loadCurrentUser()),
         ).subscribe({
