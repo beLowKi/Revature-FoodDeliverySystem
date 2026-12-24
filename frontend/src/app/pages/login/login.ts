@@ -71,7 +71,7 @@ export class LoginPage implements OnInit {
 
     /** Sends users with an existing session to the home route. */
     ngOnInit(): void {
-        if (this.auth.isAuthenticated()) {
+        if (this.auth.isLoggedIn()) {
             void this.router.navigateByUrl('/');
         }
     }
@@ -88,7 +88,7 @@ export class LoginPage implements OnInit {
         }
 
         this.isSubmitting.set(true);
-        const request = this.api.login(this.email().trim(), this.password(), this.rememberMe());
+        const request = this.auth.login(this.email().trim(), this.password(), this.rememberMe());
 
         request.pipe(
             timeout({ first: AUTH_REQUEST_TIMEOUT_MS }),

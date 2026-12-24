@@ -9,25 +9,23 @@ import { LoginPage } from './login';
 describe('LoginPage', () => {
     let component: LoginPage;
     let fixture: ComponentFixture<LoginPage>;
-    let api: { login: ReturnType<typeof vi.fn> };
     let auth: {
-        isAuthenticated: ReturnType<typeof vi.fn>;
+        login: ReturnType<typeof vi.fn>;
+        isLoggedIn: ReturnType<typeof vi.fn>;
         loadCurrentUser: ReturnType<typeof vi.fn>;
     };
     let router: Router;
 
     beforeEach(async () => {
-        api = {
-            login: vi.fn().mockReturnValue(of({ token: 'test-token' })),
-        };
         auth = {
-            isAuthenticated: vi.fn().mockReturnValue(false),
+            login: vi.fn().mockReturnValue(of({ token: 'test-token' })),
+            isLoggedIn: vi.fn().mockReturnValue(false),
             loadCurrentUser: vi.fn().mockReturnValue(of({ id: 1, name: 'Diner', email: 'diner@example.com' })),
         };
         await TestBed.configureTestingModule({
             imports: [LoginPage],
             providers: [
-                { provide: ApiService, useValue: api },
+                { provide: ApiService, useValue: {} },
                 { provide: AuthService, useValue: auth },
                 provideRouter([]),
             ],
@@ -57,7 +55,7 @@ describe('LoginPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.login).not.toHaveBeenCalled();
+        expect(auth.login).not.toHaveBeenCalled();
         expect(fixture.nativeElement.querySelector('#email.is-invalid')).toBeTruthy();
         expect(fixture.nativeElement.querySelector('#password.is-invalid')).toBeTruthy();
         expect(fixture.nativeElement.querySelectorAll('small.text-danger')).toHaveLength(2);
@@ -72,7 +70,7 @@ describe('LoginPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.login).not.toHaveBeenCalled();
+        expect(auth.login).not.toHaveBeenCalled();
         expect(fixture.nativeElement.querySelector('#email').classList).toContain('is-invalid');
         expect(fixture.nativeElement.querySelector('#email-error').textContent).toContain('valid email');
     });
@@ -94,7 +92,7 @@ describe('LoginPage', () => {
 
         component.submit();
 
-        expect(api.login).toHaveBeenCalledWith('diner@example.com', '  legacy  ', true);
+        expect(auth.login).toHaveBeenCalledWith('diner@example.com', '  legacy  ', true);
         expect(auth.loadCurrentUser).toHaveBeenCalled();
         expect(component.successMessage()).toBe('You are signed in.');
         expect(router.navigateByUrl).toHaveBeenCalledWith('/');
@@ -103,7 +101,7 @@ describe('LoginPage', () => {
     it('ends a hanging login request and shows a timeout message', async () => {
         vi.useFakeTimers();
         try {
-            api.login.mockReturnValue(NEVER);
+            auth.login.mockReturnValue(NEVER);
             component.email.set('diner@example.com');
             component.password.set('secret');
 
@@ -120,7 +118,7 @@ describe('LoginPage', () => {
     });
 
     it('shows friendly feedback when login returns 404', () => {
-        api.login.mockReturnValue(throwError(() =>
+        auth.login.mockReturnValue(throwError(() =>
             new HttpErrorResponse({ status: 404, statusText: 'Not Found' }),
         ));
         component.email.set('diner@example.com');
