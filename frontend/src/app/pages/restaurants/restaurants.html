@@ -70,12 +70,17 @@
         <div class="restaurant-grid">
           @for (restaurant of filteredRestaurants(); track restaurant.id) {
             <article class="restaurant-item">
-              <img [src]="restaurant.imageUrl" [alt]="restaurant.name + ' dishes'" loading="lazy" />
+              <a routerLink="/restaurants/{{ restaurant.id }}">
+                <img [src]="restaurant.imageUrl" [alt]="restaurant.name + ' dishes'" loading="lazy" />
+              </a>
+
               <div class="restaurant-copy">
                 <div class="restaurant-heading">
                   <div>
                     <p class="cuisine-label">{{ restaurant.cuisine }}</p>
-                    <h2>{{ restaurant.name }}</h2>
+                    <a routerLink="/restaurants/{{ restaurant.id }}" class="text-decoration-none text-reset">
+                      <h2>{{ restaurant.name }}</h2>
+                    </a>
                   </div>
                   <span class="rating" aria-label="Customer rating">&#9733; {{ restaurant.rating }}</span>
                 </div>

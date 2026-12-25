@@ -17,6 +17,12 @@ export const routes: Routes = [
         // canActivate: [authGuard]
     },
     {
+        path: 'restaurants/:id',
+        loadComponent: () =>
+        import('./pages/restaurants/restaurant-details').then((m) => m.RestaurantDetails),
+        title: 'Restaurant Details'
+    },
+    {
         path: 'login',
         loadComponent: () => import('./pages/login/login').then(m => m.LoginPage),
         title: 'Login'

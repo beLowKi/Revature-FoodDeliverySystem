@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
-import { Observable, tap } from 'rxjs';
 import { NewUserData, UserData } from '../../models/user.model';
+import { Observable, ObservedValuesFromArray, tap } from 'rxjs';
 import { RestaurantData } from '../../models/restaurant.model';
+import { DishData } from '../../models/dish.model';
 import { AuthService, AuthUser } from '../auth/auth-service';
 import { API_URL } from './api-config';
 import { CartSummary } from '../../models/cart-summary.model';
@@ -38,9 +39,20 @@ export class ApiService {
     getRestaurants(): Observable<RestaurantData[]> {
         return this.http.get<RestaurantData[]>(`${API_URL}/restaurants`);
     }
-    //Cart summary 
+
+    /** Returns dish data from the mock API */
+    getDishes(): Observable<DishData[]> {
+        return this.http.get<DishData[]>(`${API_URL}/dishes`);
+    }
+      
+    /** Cart summary */ 
     getCart() {
         return this.http.get<CartSummary>(`${API_URL}/api/cart`);
     }
     
+    /** Returns a single restaurant record by ID. */
+    getRestaurantById(id: number): Observable<RestaurantData> {
+        return this.http.get<RestaurantData>(`${API_URL}/restaurants/${id}`);
+    }
+
 }
