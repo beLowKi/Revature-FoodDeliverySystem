@@ -1,0 +1,34 @@
+<main>
+  <header>
+    <h1>All Dishes</h1>
+  </header>
+
+  <ul class="grid">
+    @for (dish of dishes(); track dish.id) {
+      <li class="dish" [class.unavailable]="!dish.available">
+        <img [src]="dish.imageUrl" [alt]="dish.name" loading="lazy" />
+        <div class="copy">
+          <div class="heading">
+            <h2>{{ dish.name }}</h2>
+            <span class="price">{{ dish.price | currency }}</span>
+          </div>
+          <p>{{ dish.description }}</p>
+          <p class="meta">
+            <span>{{ dish.category }}</span>
+            @if (dish.vegetarian) {
+              <span class="vegetarian">Vegetarian</span>
+            }
+            @if (!dish.available) {
+              <span>Currently unavailable</span>
+            }
+            @if (dish.available) {
+              <a class="cart-button" routerLink="/cart">Add to Cart</a>
+            }
+          </p>
+        </div>
+      </li>
+    } @empty {
+      <li>No dishes to show.</li>
+    }
+  </ul>
+</main>
