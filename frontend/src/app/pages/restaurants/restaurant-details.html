@@ -26,9 +26,14 @@
             <dt>Delivery fee</dt>
             <dd>{{ r.deliveryFee | currency }}</dd>
           </div>
-          <div class="address">
-            <dt>Address</dt>
-            <dd>{{ r.address }}</dd>
+          <div class="address-row">
+            <div class="address">
+              <dt>Address</dt>
+              <dd>{{ r.address }}</dd>
+            </div>
+            <a class="view-menu-btn" routerLink="/restaurants/{{ r.id }}/dishes">
+              View menu
+            </a>
           </div>
         </dl>
       </div>
