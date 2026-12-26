@@ -14,7 +14,7 @@ import { ApiService } from '../../services/api/api-service';
 })
 export class RestaurantDetails {
     private readonly api = inject(ApiService);
-
+    
     id = input.required({ transform: numberAttribute });
     
     readonly restaurant = toSignal(

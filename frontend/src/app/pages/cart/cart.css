@@ -1,0 +1,15 @@
+h1 {
+    text-align: center;
+    color: #28734b;
+}
+.cart-item {
+    background-color: white;
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin: 15px;
+    border-radius: 8px;
+}
+h2 {
+    text-align: right;
+    padding: 20px;
+}
