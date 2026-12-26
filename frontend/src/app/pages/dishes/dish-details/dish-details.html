@@ -1,0 +1,27 @@
+<main>
+    <a class="back-link" routerLink="/dishes">Back to dishes</a>
+
+    @if (dish(); as d) {
+        <article class="dish" [class.unavailable]="!d.available">
+            <img [src]="d.imageUrl" [alt]="d.name" loading="lazy" />
+            <div class="copy">
+                <div class="heading">
+                    <h2>{{ d.name }}</h2>
+                    <span class="price">{{ d.price | currency }}</span>
+                </div>
+                <p>{{ d.description }}</p>
+                <p class="meta">
+                    <span>{{ d.category }}</span>
+                    @if (d.vegetarian) {
+                        <span class="vegetarian">Vegetarian</span>
+                    }
+                    @if (d.available) {
+                        <a class="cart-button" routerLink="/cart">Add to Cart</a>
+                    } @else {
+                        <span>Currently unavailable</span>
+                    }
+                </p>
+            </div>
+        </article>
+    }
+</main>
