@@ -23,6 +23,12 @@ export const routes: Routes = [
         title: 'Restaurant Details'
     },
     {
+        path: 'restaurants/:id/dishes',
+        loadComponent: () =>
+        import('./pages/restaurants/restaurant-menu/restaurant-menu').then((m) => m.RestaurantMenu),
+        title: 'Restaurant Menu'
+    },
+    {
         path: 'login',
         loadComponent: () => import('./pages/login/login').then(m => m.LoginPage),
         title: 'Login'
