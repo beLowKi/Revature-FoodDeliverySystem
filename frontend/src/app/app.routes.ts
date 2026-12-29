@@ -23,6 +23,12 @@ export const routes: Routes = [
         title: 'Restaurant Details'
     },
     {
+        path: 'restaurants/:id/dishes',
+        loadComponent: () =>
+        import('./pages/restaurants/restaurant-menu/restaurant-menu').then((m) => m.RestaurantMenu),
+        title: 'Restaurant Menu'
+    },
+    {
         path: 'login',
         loadComponent: () => import('./pages/login/login').then(m => m.LoginPage),
         title: 'Login'
@@ -37,6 +43,11 @@ export const routes: Routes = [
         loadComponent: () =>
             import('./pages/cart/cart').then(m => m.CartPage),
         title: 'Cart'
+    },
+    {
+        path: 'dishes',
+        loadComponent: () => import ('./pages/dishes/dishes').then(m => m.Dishes),
+        title: 'Dishes',
     },
     {
         path: '**',

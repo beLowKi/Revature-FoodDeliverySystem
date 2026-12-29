@@ -68,7 +68,7 @@
       "category": "Bowls",
       "price": 12.5,
       "vegetarian": true,
-      "imageUrl": "/assets/dishes/roasted-vegetable-bowl.jpg",
+      "imageUrl": "https://myhomemaderecipe.com/assets/images/Easy-Roasted-Vegetable-Quinoa-Bowl-hero.jpg?w=768",
       "available": true
     },
     {
@@ -79,7 +79,7 @@
       "category": "Salads",
       "price": 14,
       "vegetarian": false,
-      "imageUrl": "/assets/dishes/grilled-chicken-salad.jpg",
+      "imageUrl": "https://rachelcooking.com/wp-content/uploads/2026/02/Grilled-Chicken-Avocado-Salad-2.jpeg",
       "available": true
     },
     {
@@ -90,7 +90,7 @@
       "category": "Pizza",
       "price": 15,
       "vegetarian": true,
-      "imageUrl": "/assets/dishes/margherita-pizza.jpg",
+      "imageUrl": "https://static.vecteezy.com/system/resources/previews/020/222/733/large_2x/italian-pizza-margherita-with-tomato-sauce-mozzarella-cheese-basil-on-a-dark-concrete-background-pizza-recipe-and-menu-free-photo.jpg",
       "available": true
     },
     {
@@ -101,7 +101,7 @@
       "category": "Pasta",
       "price": 13.5,
       "vegetarian": true,
-      "imageUrl": "/assets/dishes/penne-arrabbiata.jpg",
+      "imageUrl": "https://easyrecipesideas.com/wp-content/uploads/2025/10/Untitled-design-35.jpg",
       "available": true
     },
     {
@@ -112,7 +112,7 @@
       "category": "Curry",
       "price": 16,
       "vegetarian": false,
-      "imageUrl": "/assets/dishes/chicken-tikka-masala.jpg",
+      "imageUrl": "https://annapurnaexpress.prixacdn.net/media/albums/chicken_tikka_RdBp6kS7Jz.jpg",
       "available": true
     },
     {
@@ -123,7 +123,7 @@
       "category": "Curry",
       "price": 13,
       "vegetarian": true,
-      "imageUrl": "/assets/dishes/chana-masala.jpg",
+      "imageUrl": "https://pipingpotcurry.com/wp-content/uploads/2019/04/Instant-Pot-Chana-Masala-.Chole_.jpg",
       "available": true
     }
   ],

@@ -1,0 +1,74 @@
+<main>
+  <a class="back-link" [routerLink]="['/restaurants', id()]">Back to restaurant</a>
+  <h1>Menu</h1>
+
+  @if (dishes() === undefined) {
+    <p>Loading menu...</p>
+  } @else if (dishes() === null) {
+    <p>The menu could not be loaded. Please refresh the page.</p>
+  } @else {
+    <div class="filters">
+      <label>
+        Category
+        <select #categorySelect (change)="category.set(categorySelect.value)">
+          <option value="">All categories</option>
+          @for (option of categories(); track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+
+      <label>
+        Minimum price
+        <input #minInput type="number" min="0" step="0.01" (input)="minPrice.set(toPrice(minInput.value))" />
+      </label>
+
+      <label>
+        Maximum price
+        <input #maxInput type="number" min="0" step="0.01" (input)="maxPrice.set(toPrice(maxInput.value))" />
+      </label>
+
+      <label>
+        Vegetarian
+        <select #dietSelect (change)="diet.set(dietSelect.value)">
+          <option value="all">Show all dishes</option>
+          <option value="vegetarian">Vegetarian only</option>
+          <option value="non-vegetarian">Hide vegetarian</option>
+        </select>
+      </label>
+
+      <button
+        type="button"
+        (click)="clearFilters(); categorySelect.value = ''; minInput.value = ''; maxInput.value = ''; dietSelect.value = 'all'"
+      >
+        Clear filters
+      </button>
+    </div>
+
+    <div class="grid">
+      @for (dish of filteredDishes(); track dish.id) {
+        <article class="dish" [class.unavailable]="!dish.available">
+          <img [src]="dish.imageUrl" [alt]="dish.name" loading="lazy" />
+          <div class="copy">
+            <div class="heading">
+              <h2>{{ dish.name }}</h2>
+              <span class="price">{{ dish.price | currency }}</span>
+            </div>
+            <p>{{ dish.description }}</p>
+            <p class="meta">
+              <span>{{ dish.category }}</span>
+              @if (dish.vegetarian) {
+                <span class="vegetarian">Vegetarian</span>
+              }
+              @if (!dish.available) {
+                <span>Currently unavailable</span>
+              }
+            </p>
+          </div>
+        </article>
+      } @empty {
+        <p>No dishes match your filters.</p>
+      }
+    </div>
+  }
+</main>
