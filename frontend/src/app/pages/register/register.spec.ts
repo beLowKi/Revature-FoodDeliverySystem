@@ -9,19 +9,21 @@ import { RegisterPage } from './register';
 describe('RegisterPage', () => {
     let component: RegisterPage;
     let fixture: ComponentFixture<RegisterPage>;
-    let api: { register: ReturnType<typeof vi.fn> };
-    let auth: { loadCurrentUser: ReturnType<typeof vi.fn> };
+    let auth: {
+        register: ReturnType<typeof vi.fn>;
+        loadCurrentUser: ReturnType<typeof vi.fn>;
+    };
     let router: Router;
 
     beforeEach(async () => {
-        api = { register: vi.fn().mockReturnValue(of({ token: 'test-token' })) };
         auth = {
+            register: vi.fn().mockReturnValue(of({ token: 'test-token' })),
             loadCurrentUser: vi.fn().mockReturnValue(of({ id: 1, name: 'Diner', email: 'diner@example.com' })),
         };
         await TestBed.configureTestingModule({
             imports: [RegisterPage],
             providers: [
-                { provide: ApiService, useValue: api },
+                { provide: ApiService, useValue: {} },
                 { provide: AuthService, useValue: auth },
                 provideRouter([]),
             ],
@@ -47,7 +49,7 @@ describe('RegisterPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.register).not.toHaveBeenCalled();
+        expect(auth.register).not.toHaveBeenCalled();
         const invalidControls = fixture.nativeElement.querySelectorAll('input.is-invalid');
         const messages = fixture.nativeElement.querySelectorAll('small.text-danger');
         expect(invalidControls).toHaveLength(7);
@@ -84,7 +86,7 @@ describe('RegisterPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.register).not.toHaveBeenCalled();
+        expect(auth.register).not.toHaveBeenCalled();
         expect(fixture.nativeElement.querySelector('#email').classList).toContain('is-invalid');
         expect(fixture.nativeElement.querySelector('#email-error').textContent).toContain('valid email');
         expect(fixture.nativeElement.querySelector('#email').title).toContain('valid email');
@@ -115,7 +117,7 @@ describe('RegisterPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.register).not.toHaveBeenCalled();
+        expect(auth.register).not.toHaveBeenCalled();
         expect(fixture.nativeElement.querySelector('#password').classList).toContain('is-invalid');
         expect(fixture.nativeElement.querySelector('#password-error').textContent).toContain('at least 8 characters');
         expect(fixture.nativeElement.querySelector('#password-error').textContent).toContain('digit');
@@ -137,7 +139,7 @@ describe('RegisterPage', () => {
         component.submit();
         fixture.detectChanges();
 
-        expect(api.register).not.toHaveBeenCalled();
+        expect(auth.register).not.toHaveBeenCalled();
         expect(fixture.nativeElement.querySelector('#password-error').textContent).toContain('symbol');
     });
 
@@ -157,7 +159,7 @@ describe('RegisterPage', () => {
             component.submit();
             fixture.detectChanges();
 
-            expect(api.register).not.toHaveBeenCalled();
+        expect(auth.register).not.toHaveBeenCalled();
             expect(fixture.nativeElement.querySelector('#phone').classList).toContain('is-invalid');
             expect(fixture.nativeElement.querySelector('#phone-error').textContent).toContain('exactly 10 digits');
             expect(fixture.nativeElement.querySelector('#phone').title).toContain('exactly 10 digits');
@@ -178,7 +180,7 @@ describe('RegisterPage', () => {
 
         component.submit();
 
-        expect(api.register).toHaveBeenCalledWith(newUser);
+        expect(auth.register).toHaveBeenCalledWith(newUser);
         expect(auth.loadCurrentUser).toHaveBeenCalled();
         expect(router.navigateByUrl).toHaveBeenCalledWith('/');
     });

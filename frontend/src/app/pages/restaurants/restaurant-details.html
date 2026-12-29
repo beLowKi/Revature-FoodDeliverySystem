@@ -1,0 +1,39 @@
+<main>
+  <a class="back-link" routerLink="/restaurants">Back to restaurants</a>
+
+  @if (restaurant(); as r) {
+    <article class="details">
+      <img class="photo" [src]="r.imageUrl" [alt]="r.name + ' dishes'" />
+
+      <div class="info">
+        <p class="cuisine">{{ r.cuisine }}</p>
+        <h1>{{ r.name }}</h1>
+        <p class="status" [class.closed]="!r.active">
+          {{ r.active ? 'Open now' : 'Currently closed' }}
+        </p>
+        <p class="description">{{ r.description }}</p>
+
+        <dl>
+          <div>
+            <dt>Rating</dt>
+            <dd>★ {{ r.rating | number: '1.1-1' }}</dd>
+          </div>
+          <div>
+            <dt>Delivery time</dt>
+            <dd>{{ r.deliveryTimeMinutes }} min</dd>
+          </div>
+          <div>
+            <dt>Delivery fee</dt>
+            <dd>{{ r.deliveryFee | currency }}</dd>
+          </div>
+          <div class="address">
+            <dt>Address</dt>
+            <dd>{{ r.address }}</dd>
+          </div>
+        </dl>
+      </div>
+    </article>
+  } @else {
+    <p>Restaurant details are not available.</p>
+  }
+</main>

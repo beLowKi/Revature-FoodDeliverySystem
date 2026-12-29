@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { computed, inject, Service, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, firstValueFrom, map, Observable, tap, throwError, timeout } from 'rxjs';
-import { UserData } from '../../models/user.model';
+import { NewUserData, UserData } from '../../models/user.model';
 import { API_URL } from '../api/api-config';
 
 /** Maximum wait time for an authentication-related HTTP request. */
@@ -10,6 +10,15 @@ export const AUTH_REQUEST_TIMEOUT_MS = 10_000;
 
 /** Safe user fields retained by the frontend after authentication. */
 export type AuthUser = Pick<UserData, 'id' | 'name' | 'email'>;
+
+/** Response returned by the authentication endpoint. */
+export type AuthResponse = {
+    /** JWT used to authorize later API requests. */
+    token: string;
+
+    /** Safe user profile returned alongside the token, when provided by the API. */
+    user?: AuthUser;
+};
 
 /** Owns the browser's authentication token, user profile, and session restoration. */
 @Service()
@@ -36,7 +45,7 @@ export class AuthService {
     readonly user = signal<AuthUser | null>(this.readStoredUser());
 
     /** Indicates whether a JWT is currently held for this app session. */
-    readonly isAuthenticated = computed(() => this.token() !== null);
+    readonly isLoggedIn = computed(() => this.token() !== null);
 
     /** Indicates that startup session restoration has completed. */
     readonly sessionInitializationComplete = signal(false);
@@ -88,8 +97,8 @@ export class AuthService {
     loadCurrentUser(): Observable<AuthUser> {
         return this.http.get<AuthUser>(`${API_URL}/api/auth/me`).pipe(
             timeout({ first: AUTH_REQUEST_TIMEOUT_MS }),
-            map(user => ({ id: user.id, name: user.name, email: user.email })),
-            tap(user => {
+            map((user) => ({ id: user.id, name: user.name, email: user.email })),
+            tap((user) => {
                 this.user.set(user);
 
                 if (typeof localStorage !== 'undefined') {
@@ -100,7 +109,7 @@ export class AuthService {
                     }
                 }
             }),
-            catchError(error => {
+            catchError((error) => {
                 this.clearSession();
                 return throwError(() => error);
             }),
@@ -150,11 +159,31 @@ export class AuthService {
         }
 
         try {
-            const user = JSON.parse(localStorage.getItem(this.userStorageKey) ?? 'null') as AuthUser | null;
+            const user = JSON.parse(
+                localStorage.getItem(this.userStorageKey) ?? 'null',
+            ) as AuthUser | null;
             return user ? { id: user.id, name: user.name, email: user.email } : null;
         } catch {
             localStorage.removeItem(this.userStorageKey);
             return null;
         }
+    }
+
+    /**
+     * Authenticates a user and saves the JWT according to the Remember Me choice.
+     */
+    login(email: string, password: string, rememberMe = false): Observable<AuthResponse> {
+        return this.http
+            .post<AuthResponse>(`${API_URL}/api/auth/login`, { email, password })
+            .pipe(tap((response) => this.setToken(response.token, rememberMe)));
+    }
+
+    /**
+     * Registers a user with the complete creation payload.
+     */
+    register(userData: NewUserData): Observable<AuthResponse> {
+        return this.http
+            .post<AuthResponse>(`${API_URL}/api/auth/register`, userData)
+            .pipe(tap((response) => this.setToken(response.token)));
     }
 }
