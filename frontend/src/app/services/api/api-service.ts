@@ -64,4 +64,26 @@ export class ApiService {
         return this.http.get<CartSummary>(`${API_URL}/api/cart`);
     }
     
+    //Adding a dish :
+    addCartItem(dishId: number, quantity: number) {
+        return this.http.post(
+            `${API_URL}/api/cart/items`,
+            { dishId, quantity }
+        );
+    }
+    
+    //Updating qauntity in cart
+    updateCartItem(id: number, quantity: number) {
+        return this.http.put(
+            `${API_URL}/api/cart/items/${id}`,
+            { quantity }
+        );
+    }
+
+    //Remove an item 
+    removeCartItem(id: number) {
+        return this.http.delete(
+            `${API_URL}/api/cart/items/${id}`
+        );
+    }
 }
