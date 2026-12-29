@@ -1,5 +1,5 @@
 <main>
-  <a class="back-link" routerLink="/">Home</a>
+  <a class="back-link" routerLink="/">goodplate</a>
   <header>
     <h1>Dishes</h1>
   </header>
@@ -51,10 +51,14 @@
   <ul class="grid">
     @for (dish of filteredDishes(); track dish.id) {
       <li class="dish" [class.unavailable]="!dish.available">
-        <img [src]="dish.imageUrl" [alt]="dish.name" loading="lazy" />
+        <a class="image-link" [routerLink]="['/dishes', dish.id]">
+          <img [src]="dish.imageUrl" [alt]="dish.name" loading="lazy" />
+        </a>
         <div class="copy">
           <div class="heading">
-            <h2>{{ dish.name }}</h2>
+            <h2>
+              <a class="name-link" [routerLink]="['/dishes', dish.id]">{{ dish.name }}</a>
+            </h2>
             <span class="price">{{ dish.price | currency }}</span>
           </div>
           <p>{{ dish.description }}</p>

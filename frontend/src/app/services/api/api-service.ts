@@ -44,6 +44,10 @@ export class ApiService {
     getDishes(): Observable<DishData[]> {
         return this.http.get<DishData[]>(`${API_URL}/dishes`);
     }
+
+    getDishById(id: number) : Observable<DishData> {
+        return this.http.get<DishData>(`${API_URL}/dishes/${id}`);
+    }
       
     /** Cart summary */ 
     getCart() {

@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f8f7f2;
+  color: #202720;
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #344139;
+  font-weight: 700;
+}
+
+.dish {
+  overflow: hidden;
+  border: 1px solid #e0e3dc;
+  background: #fff;
+}
+
+.dish img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  background: #e4e2d9;
+}
+
+.unavailable img {
+  filter: grayscale(1);
+}
+
+.copy {
+  padding: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+h2 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.price {
+  font-weight: 700;
+}
+
+.copy p {
+  color: #657067;
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
+
+.vegetarian {
+  color: #28734b;
+  font-weight: 700;
+}
+
+.cart-button {
+  margin-left: auto;
+  padding: 0.35rem 0.65rem;
+  background: #28734b;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}

@@ -50,6 +50,11 @@ export const routes: Routes = [
         title: 'Dishes',
     },
     {
+        path: 'dishes/:id',
+        loadComponent: () => import ('./pages/dishes/dish-details/dish-details').then(m => m.DishDetails),
+        title: 'Dish Details',
+    },
+    {
         path: '**',
         redirectTo: '',
     },
