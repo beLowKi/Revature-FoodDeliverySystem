@@ -1,0 +1,17 @@
+.not-found {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+h1 {
+    font-size: 100px;
+    color: #28734b;
+}
+
+a {
+    background-color: #28734b;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+}

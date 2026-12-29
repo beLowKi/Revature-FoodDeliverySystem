@@ -58,5 +58,24 @@ export class ApiService {
     getRestaurantById(id: number): Observable<RestaurantData> {
         return this.http.get<RestaurantData>(`${API_URL}/restaurants/${id}`);
     }
+    addCartItem(dishId: number, quantity: number) {
+        return this.http.post(
+            `${API_URL}/api/cart/items`,
+            { dishId, quantity }
+        );
+    }
+    
+    updateCartItem(id: number, quantity: number) {
+        return this.http.put(
+            `${API_URL}/api/cart/items/${id}`,
+            { quantity }
+        );
+    }
+    
+    removeCartItem(id: number) {
+        return this.http.delete(
+            `${API_URL}/api/cart/items/${id}`
+        );
+    }
 
 }
