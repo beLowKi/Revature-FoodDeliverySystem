@@ -1,11 +1,55 @@
 <main>
   <a class="back-link" routerLink="/">Home</a>
   <header>
-    <h1>All Dishes</h1>
+    <h1>Dishes</h1>
   </header>
 
+  <div class="filters">
+    <label>
+      Search
+      <input #searchInput type="search" (input)="search.set(searchInput.value)" />
+    </label>
+
+    <label>
+      Category
+      <select #categorySelect (change)="category.set(categorySelect.value)">
+        <option value="">All categories</option>
+        @for (option of categories(); track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Minimum price
+      <input #minInput type="number" min="0" step="0.01" (input)="minPrice.set(toPrice(minInput.value))" />
+    </label>
+
+    <label>
+      Maximum price
+      <input #maxInput type="number" min="0" step="0.01" (input)="maxPrice.set(toPrice(maxInput.value))" />
+    </label>
+
+    <label>
+      Vegetarian
+      <select #dietSelect (change)="diet.set(dietSelect.value)">
+        <option value="all">Show all dishes</option>
+        <option value="vegetarian">Vegetarian only</option>
+        <option value="non-vegetarian">Hide vegetarian</option>
+      </select>
+    </label>
+
+    <button
+      type="button"
+      (click)="clearFilters(); searchInput.value = ''; categorySelect.value = ''; minInput.value = ''; maxInput.value = ''; dietSelect.value = 'all'"
+    >
+      Clear filters
+    </button>
+  </div>
+
+
   <ul class="grid">
-    @for (dish of dishes(); track dish.id) {
+    @for (dish of filteredDishes(); track dish.id) {
       <li class="dish" [class.unavailable]="!dish.available">
         <img [src]="dish.imageUrl" [alt]="dish.name" loading="lazy" />
         <div class="copy">
