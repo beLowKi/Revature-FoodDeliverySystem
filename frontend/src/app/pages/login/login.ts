@@ -3,7 +3,6 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { switchMap, TimeoutError, timeout } from 'rxjs';
-import { ApiService } from '../../services/api/api-service';
 import { AUTH_REQUEST_TIMEOUT_MS, AuthService } from '../../services/auth/auth-service';
 
 /** Displays the login form and its matching account-creation mode. */
@@ -14,8 +13,6 @@ import { AUTH_REQUEST_TIMEOUT_MS, AuthService } from '../../services/auth/auth-s
     templateUrl: './login.html',
 })
 export class LoginPage implements OnInit {
-    /** API used to submit authentication and account-creation requests. */
-    private api = inject(ApiService);
 
     /** Provides the current session status. */
     private auth = inject(AuthService);
