@@ -18,6 +18,13 @@ main {
   padding: 2rem 5vw;
 }
 
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: #344139;
+  font-weight: 700;
+}
+
 header {
   display: flex;
   align-items: center;
